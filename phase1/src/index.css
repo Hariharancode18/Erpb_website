@@ -1,0 +1,3683 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-50: 241 248 244;
+  --brand-100: 225 240 231;
+  --brand-200: 194 224 207;
+  --brand-300: 150 199 171;
+  --brand-400: 103 169 132;
+  --brand-500: 65 139 100;
+  --brand-600: 36 108 73;
+  --brand-700: 23 75 56;
+  --brand-800: 19 61 45;
+  --brand-900: 14 49 36;
+  --brand-950: 7 30 22;
+  --paper-rgb: 247 248 246;
+  --theme-accent: 214 180 92;
+  --theme-accent-hex: #D6B45C;
+  --surface-rgb: 255 253 247;
+  --surface-muted-rgb: 246 241 229;
+  --line-rgb: 225 218 201;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink-800;
+    background-color: rgb(var(--paper-rgb));
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl shadow-card;
+    border: 1px solid rgb(var(--line-rgb));
+    background: rgb(var(--surface-rgb));
+  }
+
+  .sga-sidebar {
+    background: linear-gradient(
+      165deg,
+      var(--sidebar-start),
+      var(--sidebar-end) 58%,
+      var(--sidebar-start)
+    );
+    border-right: 1px solid rgb(var(--theme-accent) / .25);
+  }
+
+  .sga-topbar {
+    background: rgb(var(--paper-rgb) / .94);
+    border-color: rgb(var(--line-rgb));
+  }
+
+  .sga-soft-surface {
+    background: rgb(var(--surface-muted-rgb));
+  }
+
+  .input {
+    @apply h-10 w-full rounded-lg border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 disabled:bg-ink-50;
+    box-shadow: 0 1px 2px rgb(16 24 20 / 0.03);
+  }
+
+  .input-error {
+    @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink-700;
+  }
+
+  .th {
+    @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-500;
+  }
+
+  .td {
+    @apply px-4 py-3.5 text-sm text-ink-700;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/40;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.18s ease-out;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--theme-accent) / .55);
+  border-radius: 8px;
+  border: 2px solid rgb(var(--paper-rgb));
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Sri Ganesh Agencies — reference-matched light forest / gold theme */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: #faf7ef !important;
+  color: #17251d;
+}
+
+.sga-sidebar {
+  background: linear-gradient(
+    160deg,
+    var(--sidebar-start) 0%,
+    var(--sidebar-end) 52%,
+    var(--sidebar-start) 100%
+  );
+  border-right: 1px solid rgb(var(--theme-accent) / .6);
+}
+
+.sga-sidebar-brand {
+  background: linear-gradient(180deg, rgba(0,0,0,.12), transparent);
+}
+
+.sga-topbar {
+  background: rgba(250,247,239,.96);
+  border-color: #e9e0d2;
+}
+
+.sga-main-dashboard {
+  max-width: none;
+  background: #faf7ef;
+}
+
+.sga-dashboard {
+  color: #15251b;
+}
+
+.card,
+.sga-panel {
+  background: #fffdfa !important;
+  border: 1px solid #e9e0d2;
+  box-shadow: 0 3px 12px rgba(67, 49, 20, .09);
+}
+
+.sga-panel {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.sga-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 17px 8px;
+}
+
+.sga-panel-head h3 {
+  font-size: 15px;
+  font-weight: 750;
+  color: #102c1d;
+  letter-spacing: -.02em;
+}
+
+.sga-metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #e9e0d2;
+  border-radius: 18px;
+  background: #fffdfa !important;
+  box-shadow: 0 3px 12px rgba(67,49,20,.09);
+  transition: transform .18s, box-shadow .18s;
+}
+
+.sga-metric:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(67,49,20,.12);
+}
+
+.sga-metric-icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.sga-metric-icon.gold {
+  background: #fff0d4;
+  color: #a96500;
+}
+
+.sga-metric-icon.green {
+  background: #e8eddc;
+  color: #15572e;
+}
+
+.sga-top-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid #e7dfd3;
+  border-radius: 15px;
+  background: #fffdfa;
+  box-shadow: 0 2px 6px rgba(62,48,28,.08);
+  font-size: 11px;
+  font-weight: 650;
+  color: #29382e;
+}
+
+.sga-avatar {
+  display: inline-flex;
+  width: 29px;
+  height: 29px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #0c4828;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.sga-notif-dot {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dc2626;
+}
+
+/* Dashboard hero banner */
+.sga-hero {
+  width: 100%;
+  height: 145px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0b3925;
+  box-shadow: 0 3px 12px rgba(67, 49, 20, .10);
+}
+
+.sga-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  border-radius: inherit;
+}
+
+@media (max-width: 767px) {
+  .sga-hero {
+    height: 115px;
+  }
+}
+.sga-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 5px;
+  padding: 10px 12px 18px;
+}
+
+.sga-flow-step {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.sga-flow-icon {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #edf0df;
+  color: #124c2b;
+}
+
+.sga-flow-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+.sga-flow-icon.warm {
+  background: #fff0d7;
+  color: #92520b;
+}
+
+.sga-flow-step b {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #17251d;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.green-dot {
+  background: #155b32;
+}
+
+.gold-dot {
+  background: #d99a16;
+}
+
+.sga-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.sga-alert b {
+  flex: 1;
+  font-weight: 600;
+  color: #29342d;
+}
+
+.sga-alert strong {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.sga-alert.red {
+  background: #fff0ed;
+  color: #d52b22;
+}
+
+.sga-alert.red strong {
+  background: #ffd9d3;
+  color: #b42318;
+}
+
+.sga-alert.amber {
+  background: #fff7e8;
+  color: #b77910;
+}
+
+.sga-alert.amber strong {
+  background: #ffedc7;
+  color: #9a5a00;
+}
+
+.sga-table th {
+  padding: 7px 9px;
+  background: #f0ede7;
+  color: #48534c;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.sga-table th:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.sga-table th:last-child {
+  border-radius: 0 7px 7px 0;
+}
+
+.sga-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid #f0ece5;
+  font-size: 10.5px;
+  color: #29342d;
+  white-space: nowrap;
+}
+
+.sga-type {
+  display: inline-block;
+  min-width: 60px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.sga-type.sale {
+  background: #ddf1dc;
+  color: #14532d;
+}
+
+.sga-type.purchase {
+  background: #ffe1dc;
+  color: #9f261d;
+}
+
+.category-0 { background: #155b32; }
+.category-1 { background: #d99a16; }
+.category-2 { background: #70a96d; }
+.category-3 { background: #f1c75b; }
+.category-4 { background: #8d9b87; }
+
+.sga-nav-section {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 10px 8px;
+  color: #f0d28b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.sga-nav-section:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg,rgba(224,183,83,.65),transparent);
+}
+
+.sga-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 3px 4px;
+  padding: 10px 11px;
+  border-radius: 11px;
+  color: rgba(255,255,255,.88);
+  font-size: 13px;
+  font-weight: 550;
+  transition: background .15s, border .15s;
+}
+
+.sga-nav-link svg {
+  color: #e8bd55;
+}
+
+.sga-nav-link:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.sga-nav-flow-card {
+  position: relative;
+  min-height: 56px;
+  margin: 5px 4px;
+  padding: 8px 11px;
+  border: 1px solid rgba(220,184,92,.48);
+  border-radius: 13px;
+  background: linear-gradient(
+    110deg,
+    rgba(20,83,49,.72),
+    rgba(8,49,30,.78)
+  );
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05),0 3px 8px rgba(0,0,0,.12);
+}
+
+.sga-nav-flow-card > svg:first-child {
+  color: #e7bd55;
+}
+
+.sga-nav-flow-card.is-active {
+  background: linear-gradient(
+    110deg,
+    rgba(24,94,55,.95),
+    rgba(11,57,34,.96)
+  );
+  border-color: #d6b45c;
+}
+
+.sga-nav-link.is-active {
+  color: white;
+  background: rgba(17,83,48,.9);
+  box-shadow: inset 0 0 0 1px rgba(218,177,77,.55);
+}
+
+.sga-nav-dashboard {
+  border: 1px solid transparent;
+}
+
+.sga-nav-dashboard.is-active {
+  background: linear-gradient(110deg,#f5d477,#d6a33b);
+  border-color: #ffe7a0;
+  color: #142519;
+  box-shadow: 0 3px 10px rgba(0,0,0,.15);
+}
+
+.sga-nav-dashboard.is-active svg {
+  color: #0b3b23;
+}
+
+.sga-admin-link {
+  border: 1px solid #d6b45c;
+  background: linear-gradient(
+    110deg,
+    rgba(214,180,92,.13),
+    rgba(255,255,255,.04)
+  );
+  box-shadow: inset 0 0 0 1px rgba(214,180,92,.12);
+}
+
+.sga-admin-link > svg {
+  color: #e9c35f;
+}
+
+@media (max-width: 767px) {
+  .sga-hero {
+    height: 112px;
+  }
+
+  .sga-flow {
+    gap: 2px;
+    padding-inline: 4px;
+  }
+
+  .sga-flow-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .sga-flow-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sga-flow-step b {
+    font-size: 9px;
+  }
+
+  .sga-top-pill {
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .sga-sidebar-brand {
+    height: 150px;
+  }
+}
+
+/* Print styles */
+
+@media print {
+  body {
+    background: white;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #invoice-sheet,
+  #invoice-sheet * {
+    visibility: visible;
+  }
+
+  div.fixed.inset-0 {
+    position: static !important;
+    display: block !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  div.fixed.inset-0 > div[aria-hidden='true'] {
+    display: none !important;
+  }
+
+  [role='dialog'] {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  [role='dialog'] > div:not(.min-h-0) {
+    display: none !important;
+  }
+
+  [role='dialog'] > .min-h-0 {
+    display: block !important;
+    overflow: visible !important;
+    max-height: none !important;
+    padding: 9mm 11mm !important;
+  }
+
+  #invoice-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-scroll {
+    overflow: visible !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+}
+
+/* Responsive alignment */
+@media (max-width: 767px) {
+  .sga-hero {
+    height: 115px;
+  }
+}
+
+/* =========================================
+   SGA SIDEBAR - FIXED REFERENCE DESIGN
+========================================= */
+
+.sga-sidebar-reference {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 5%, rgba(36, 91, 53, .35), transparent 40%),
+    linear-gradient(155deg, #062d1d 0%, #073923 48%, #031e14 100%) !important;
+  border-right: 1px solid rgba(221, 174, 65, .65) !important;
+  color: #fff;
+}
+
+.sga-sidebar-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sga-sidebar-decoration::before {
+  content: "";
+  position: absolute;
+  width: 290px;
+  height: 310px;
+  left: -170px;
+  top: -170px;
+  border: 2px solid #d5a63c;
+  border-radius: 50%;
+}
+
+.sga-sidebar-decoration::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 210px;
+  right: -205px;
+  bottom: -90px;
+  border: 2px solid #d5a63c;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+
+/* Logo */
+.sga-reference-brand {
+  height: 184px;
+  min-height: 184px;
+  padding: 15px;
+  background: linear-gradient(180deg, rgba(0,0,0,.15), transparent);
+}
+
+.sga-reference-logo {
+  display: block;
+  width: 100%;
+  max-width: 270px;
+  max-height: 155px;
+  height: auto;
+  object-fit: contain;
+  margin: auto;
+}
+
+/* Navigation area */
+.sga-reference-nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 5px 13px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(221,174,65,.6) transparent;
+}
+
+.sga-reference-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sga-reference-nav::-webkit-scrollbar-thumb {
+  background: rgba(221,174,65,.6);
+  border-radius: 10px;
+}
+
+/* Dashboard */
+.sga-reference-dashboard {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 47px;
+  padding: 10px 13px;
+  margin: 0 0 25px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.sga-reference-dashboard:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.sga-reference-dashboard.is-active {
+  color: #102519 !important;
+  background: linear-gradient(110deg,#f8dc83,#d6a13b);
+  border-color: #ffe6a0;
+  box-shadow: 0 3px 12px rgba(0,0,0,.22);
+}
+
+.sga-reference-dashboard.is-active svg {
+  color: #073a23;
+}
+
+/* Section titles */
+.sga-reference-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0 10px;
+  margin: 0 0 13px;
+  color: #f2d17c;
+  font-size: 11.5px;
+  font-weight: 750;
+}
+
+.sga-reference-section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg,rgba(220,177,75,.8),transparent);
+}
+
+/* Business Flow */
+.sga-reference-flow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-left: 5px;
+}
+
+.sga-reference-flow::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: linear-gradient(180deg,#f3d17b,#b98528);
+}
+
+/* Flow cards */
+.sga-reference-flow-card {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  flex-direction: row;
+  gap: 11px;
+  width: calc(100% - 13px);
+  min-height: 63px;
+  margin-left: 13px;
+  padding: 9px 10px;
+  border: 1px solid rgba(213,166,60,.48);
+  border-radius: 13px;
+  color: #fff !important;
+  background: linear-gradient(110deg,rgba(18,75,45,.95),rgba(5,43,27,.95));
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05),0 3px 8px rgba(0,0,0,.15);
+  transition: .2s ease;
+}
+
+.sga-reference-flow-card::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #edc45e;
+  border: 1px solid #ffe49a;
+  box-shadow: 0 0 7px rgba(237,196,94,.4);
+}
+
+.sga-reference-flow-card > svg:first-child {
+  flex: 0 0 23px;
+  color: #edc45e;
+}
+
+.sga-reference-flow-card > span {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sga-reference-flow-card b {
+  display: block;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sga-reference-flow-card small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255,255,255,.72);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.sga-reference-flow-card > svg:last-of-type {
+  flex: 0 0 17px;
+  color: #edc45e;
+}
+
+.sga-reference-flow-card:hover,
+.sga-reference-flow-card.is-active {
+  background: linear-gradient(110deg,#185b37,#0b3924);
+  border-color: #e3bd5d;
+}
+
+.sga-reference-count {
+  position: absolute;
+  right: 34px;
+  top: 5px;
+  min-width: 17px;
+  padding: 1px 5px;
+  border-radius: 20px;
+  color: #fff;
+  background: rgba(255,255,255,.2);
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Masters */
+.sga-reference-masters {
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+/* Suppliers, Customers, Reports, Settings */
+.sga-reference-simple-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sga-reference-simple-link {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 39px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  color: rgba(255,255,255,.92) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.sga-reference-simple-link svg {
+  flex: 0 0 19px;
+  color: #edc45e;
+}
+
+.sga-reference-simple-link:hover,
+.sga-reference-simple-link.is-active {
+  background: rgba(255,255,255,.09);
+  color: #ffe5a0 !important;
+}
+
+.sga-reference-divider {
+  height: 1px;
+  margin: 7px 5px;
+  background: linear-gradient(90deg,rgba(220,177,75,.8),transparent);
+}
+
+/* Bottom section */
+.sga-reference-bottom {
+  display: block;
+  flex: 0 0 auto;
+  padding: 12px 13px 16px;
+  background: linear-gradient(0deg,rgba(2,27,18,.85),rgba(2,27,18,.1));
+}
+
+/* Admin Login */
+.sga-reference-admin {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid #d4a43c;
+  border-radius: 13px;
+  color: #fff !important;
+  background: linear-gradient(110deg,rgba(19,74,44,.95),rgba(5,39,25,.98));
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,.2);
+  transition: .2s ease;
+}
+
+.sga-reference-admin:hover {
+  border-color: #ffe08a;
+  background: #164a2e;
+}
+
+.sga-reference-admin > svg:first-child {
+  flex: 0 0 25px;
+  color: #edc45e;
+}
+
+.sga-reference-admin > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sga-reference-admin b {
+  display: block;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.sga-reference-admin small {
+  display: block;
+  margin-top: 2px;
+  color: #f1ca62;
+  font-size: 10px;
+}
+
+/* Mobile */
+@media (max-width: 1023px) {
+  .sga-reference-brand {
+    height: 150px;
+    min-height: 150px;
+  }
+
+  .sga-reference-logo {
+    max-height: 125px;
+  }
+}
+
+/* =========================================
+   SGA SIDEBAR - FINAL SPACING CORRECTION
+========================================= */
+
+/* Reduce logo height */
+.sga-reference-brand {
+  height: 150px;
+  min-height: 150px;
+  padding: 10px 15px;
+}
+
+.sga-reference-logo {
+  max-height: 130px;
+}
+
+/* Compact navigation */
+.sga-reference-nav {
+  padding: 3px 13px 8px;
+}
+
+/* Dashboard button */
+.sga-reference-dashboard {
+  min-height: 40px;
+  margin-bottom: 17px;
+  padding: 8px 12px;
+}
+
+/* Business Flow heading */
+.sga-reference-section {
+  margin-bottom: 9px;
+}
+
+/* Flow cards */
+.sga-reference-flow {
+  gap: 6px;
+  padding-left: 0;
+}
+
+.sga-reference-flow-card {
+  width: calc(100% - 13px);
+  min-height: 55px;
+  margin-left: 13px;
+  padding: 7px 9px;
+}
+
+/* Timeline dots */
+.sga-reference-flow-card::before {
+  left: -19px;
+  width: 10px;
+  height: 10px;
+}
+
+/* Masters section */
+.sga-reference-masters {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+/* Simple navigation links */
+.sga-reference-simple-links {
+  gap: 0;
+}
+
+.sga-reference-simple-link {
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+/* Divider */
+.sga-reference-divider {
+  margin: 4px 5px;
+}
+
+/* Bottom section */
+.sga-reference-bottom {
+  padding: 9px 13px 10px;
+}
+
+/* Admin Login */
+.sga-reference-admin {
+  min-height: 54px;
+  padding: 8px 11px;
+}
+
+/* Demo information */
+.sga-reference-bottom .mt-2 {
+  margin-top: 7px;
+}
+
+.sga-reference-bottom .p-3 {
+  padding: 9px;
+}
+
+/* Keep sidebar navigation scrollable when necessary */
+.sga-sidebar-reference {
+  min-height: 0;
+}
+
+.sga-reference-nav {
+  min-height: 0;
+  flex: 1 1 0%;
+}
+  .sga-reference-admin small {
+  display: block;
+  margin-top: 2px;
+  color: #f1ca62;
+  font-size: 10px;
+}
+/* Mobile */
+@media (max-width: 1023px) {
+  .sga-reference-brand {
+    height: 150px;
+    min-height: 150px;
+  }
+
+  .sga-reference-logo {
+    max-height: 125px;
+  }
+}
+
+/* =========================================
+   SGA SIDEBAR - FINAL SPACING CORRECTION
+========================================= */
+
+/* Reduce logo height */
+.sga-reference-brand {
+  height: 150px;
+  min-height: 150px;
+  padding: 10px 15px;
+}
+
+.sga-reference-logo {
+  max-height: 130px;
+}
+
+/* Compact navigation */
+.sga-reference-nav {
+  padding: 3px 13px 8px;
+}
+
+/* Dashboard button */
+.sga-reference-dashboard {
+  min-height: 40px;
+  margin-bottom: 17px;
+  padding: 8px 12px;
+}
+
+/* Business Flow heading */
+.sga-reference-section {
+  margin-bottom: 9px;
+}
+
+/* Flow cards */
+.sga-reference-flow {
+  gap: 6px;
+  padding-left: 0;
+}
+
+.sga-reference-flow-card {
+  width: calc(100% - 13px);
+  min-height: 55px;
+  margin-left: 13px;
+  padding: 7px 9px;
+}
+
+/* Timeline dots */
+.sga-reference-flow-card::before {
+  left: -19px;
+  width: 10px;
+  height: 10px;
+}
+
+/* Masters section */
+.sga-reference-masters {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+/* Simple navigation links */
+.sga-reference-simple-links {
+  gap: 0;
+}
+
+.sga-reference-simple-link {
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+/* Divider */
+.sga-reference-divider {
+  margin: 4px 5px;
+}
+
+/* Bottom section */
+.sga-reference-bottom {
+  padding: 9px 13px 10px;
+}
+
+/* Admin Login */
+.sga-reference-admin {
+  min-height: 54px;
+  padding: 8px 11px;
+}
+
+/* Demo information */
+.sga-reference-bottom .mt-2 {
+  margin-top: 7px;
+}
+
+.sga-reference-bottom .p-3 {
+  padding: 9px;
+}
+
+/* Keep sidebar navigation scrollable when necessary */
+.sga-sidebar-reference {
+  min-height: 0;
+}
+
+.sga-reference-nav {
+  min-height: 0;
+  flex: 1 1 0%;
+}
+
+/* Exact original SGA sidebar artwork */
+.sga-exact-sidebar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #062c1c;
+}
+
+.sga-exact-sidebar-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.sga-hotspot {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: block;
+  z-index: 2;
+  background: transparent;
+  cursor: pointer;
+  outline-offset: -3px;
+}
+
+.sga-hotspot:focus-visible {
+  outline: 2px solid #f5d477;
+}
+
+/* Clickable positions based on original 304 × 941 artwork */
+.dashboard-hotspot {
+  top: 20.8%;
+  height: 5.2%;
+}
+
+.inward-hotspot {
+  top: 31%;
+  height: 6.3%;
+}
+
+.outward-hotspot {
+  top: 38.4%;
+  height: 6.3%;
+}
+
+.inventory-hotspot {
+  top: 45.7%;
+  height: 6.4%;
+}
+
+.suppliers-hotspot {
+  top: 57.2%;
+  height: 4.5%;
+}
+
+.customers-hotspot {
+  top: 61.5%;
+  height: 4.6%;
+}
+
+.reports-hotspot {
+  top: 67.3%;
+  height: 4.6%;
+}
+
+.settings-hotspot {
+  top: 72.3%;
+  height: 4.5%;
+}
+
+.admin-hotspot {
+  top: 77.4%;
+  height: 6.7%;
+}
+
+/* =========================================
+   ORIGINAL SGA SIDEBAR IMAGE
+========================================= */
+
+.sga-exact-sidebar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #062c1c;
+}
+
+.sga-exact-sidebar-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sga-hotspot {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  display: block;
+  background: transparent;
+  cursor: pointer;
+  outline-offset: -3px;
+}
+
+.sga-hotspot:focus-visible {
+  outline: 2px solid #f5d477;
+}
+
+/* Navigation click areas */
+.dashboard-hotspot {
+  top: 20.8%;
+  height: 5.2%;
+}
+
+.inward-hotspot {
+  top: 31%;
+  height: 6.3%;
+}
+
+.outward-hotspot {
+  top: 38.4%;
+  height: 6.3%;
+}
+
+.inventory-hotspot {
+  top: 45.7%;
+  height: 6.4%;
+}
+
+.suppliers-hotspot {
+  top: 57.2%;
+  height: 4.5%;
+}
+
+.customers-hotspot {
+  top: 61.5%;
+  height: 4.6%;
+}
+
+.reports-hotspot {
+  top: 67.3%;
+  height: 4.6%;
+}
+
+.settings-hotspot {
+  top: 72.3%;
+  height: 4.5%;
+}
+
+.admin-hotspot {
+  top: 77.4%;
+  height: 6.7%;
+}
+
+.reset-hotspot {
+  top: 89%;
+  height: 4.5%;
+}
+
+/* Mobile close button */
+.sga-mobile-close {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  right: 8px;
+  padding: 7px;
+  border-radius: 8px;
+  color: white;
+  background: rgba(0, 0, 0, .45);
+}
+
+.sga-mobile-close:hover {
+  background: rgba(0, 0, 0, .7);
+}
+/* =========================================
+   SGA SIDEBAR — RECREATED DESIGN
+========================================= */
+
+.sga-sidebar-design {
+  --sga-gold: #e9b943;
+  --sga-gold-light: #ffdc78;
+  --sga-green: #062c1c;
+  --sga-green-light: #10452f;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 16px 17px 14px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 75% 8%, rgba(28, 91, 54, .5), transparent 35%),
+    radial-gradient(ellipse at 10% 85%, rgba(12, 72, 43, .5), transparent 38%),
+    linear-gradient(145deg, #031d13, #073522 48%, #021b11);
+  border-right: 2px solid rgba(226, 177, 65, .65);
+  isolation: isolate;
+}
+
+.sga-sidebar-design::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(231, 185, 76, .45);
+  border-radius: 24px 24px 0 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.sga-sidebar-design::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -155px;
+  bottom: -145px;
+  border: 1px solid rgba(231, 185, 76, .45);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgba(231, 185, 76, .035);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* BRAND */
+
+.sga-brand {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  column-gap: 8px;
+  padding: 13px 8px 16px;
+  min-height: 162px;
+}
+
+.sga-brand-glow {
+  position: absolute;
+  top: -28px;
+  left: -25px;
+  width: 260px;
+  height: 180px;
+  border-top: 2px solid var(--sga-gold);
+  border-radius: 50%;
+  transform: rotate(-13deg);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.sga-brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sga-gold-light);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .5));
+}
+
+.sga-elephant {
+  width: 100px;
+  height: 90px;
+}
+
+.sga-brand-name {
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -.8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+
+.sga-brand-name i {
+  display: block;
+  width: 88%;
+  height: 4px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--sga-gold-light), var(--sga-gold));
+  transform: rotate(3deg);
+}
+
+.sga-brand-tagline {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding-top: 13px;
+  color: #f7f5ed;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.sga-brand-tagline b {
+  width: 1px;
+  height: 15px;
+  background: var(--sga-gold);
+}
+
+/* DASHBOARD BUTTON */
+
+.sga-dashboard-link {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 49px;
+  padding: 0 17px;
+  margin-bottom: 20px;
+  color: #102318;
+  background: linear-gradient(110deg, #ffe18a, #dba52f);
+  border: 1px solid #ffdf83;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .2), inset 0 1px rgba(255,255,255,.55);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.sga-dashboard-link:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.sga-dashboard-link.active {
+  box-shadow: 0 0 0 2px rgba(255, 222, 132, .15);
+}
+
+/* SCROLLABLE NAVIGATION */
+
+.sga-sidebar-scroll {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 1px 125px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(235, 190, 85, .5) transparent;
+}
+
+.sga-sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sga-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(235, 190, 85, .5);
+  border-radius: 8px;
+}
+
+/* SECTION HEADINGS */
+
+.sga-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1px 9px 13px;
+  color: #ffdb80;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .2px;
+}
+
+.sga-section-heading i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(236, 189, 76, .85), transparent);
+}
+
+.sga-masters-heading {
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+/* BUSINESS FLOW TIMELINE */
+
+.sga-business-flow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 17px;
+}
+
+.sga-business-flow::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 29px;
+  left: 9px;
+  width: 2px;
+  background: linear-gradient(var(--sga-gold-light), var(--sga-gold));
+}
+
+.sga-flow-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 57px;
+  padding: 7px 10px;
+  color: #fff;
+  background: linear-gradient(110deg, rgba(19, 74, 49, .96), rgba(9, 49, 32, .96));
+  border: 1px solid rgba(219, 179, 80, .65);
+  border-radius: 15px;
+  box-shadow: 0 4px 9px rgba(0, 0, 0, .2), inset 0 1px rgba(255,255,255,.07);
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.sga-flow-link::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  transform: translateY(-50%);
+  background: var(--sga-gold-light);
+  border: 2px solid #dba52f;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(239, 190, 75, .4);
+}
+
+.sga-flow-link:hover,
+.sga-flow-link.active {
+  background: linear-gradient(110deg, #1a6040, #10452f);
+  border-color: #ffdc78;
+  transform: translateX(2px);
+}
+
+.sga-flow-icon {
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  color: #f4c951;
+}
+
+.sga-flow-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sga-flow-copy strong {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.sga-flow-copy small {
+  color: rgba(255,255,255,.83);
+  font-size: 11px;
+}
+
+.sga-count {
+  align-self: flex-start;
+  min-width: 18px;
+  padding: 2px 5px;
+  color: #fff;
+  background: rgba(255,255,255,.2);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.sga-flow-arrow {
+  flex: 0 0 auto;
+  color: var(--sga-gold);
+}
+
+/* MASTER LINKS */
+
+.sga-master-links {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sga-master-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 40px;
+  padding: 7px 12px;
+  color: #fff;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.sga-master-link svg {
+  flex: 0 0 auto;
+  color: #f3c34b;
+}
+
+.sga-master-link:hover,
+.sga-master-link.active {
+  color: #ffdf83;
+  background: rgba(255, 255, 255, .08);
+}
+
+.sga-master-link:nth-child(3) {
+  margin-top: 9px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(232, 185, 67, .55);
+  border-radius: 0;
+}
+
+/* ADMIN LOGIN */
+
+.sga-admin-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  color: #fff;
+  background: linear-gradient(110deg, rgba(19, 70, 47, .9), rgba(9, 47, 31, .95));
+  border: 1px solid var(--sga-gold);
+  border-radius: 13px;
+  box-shadow: inset 0 1px rgba(255,255,255,.08);
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.sga-admin-link:hover {
+  background: #155338;
+  box-shadow: 0 0 14px rgba(232, 185, 67, .2);
+}
+
+.sga-admin-link > svg:first-child {
+  flex: 0 0 auto;
+  color: #f4c64e;
+}
+
+.sga-admin-link span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sga-admin-link strong {
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.sga-admin-link small {
+  color: #ffda70;
+  font-size: 11px;
+}
+
+.sga-admin-arrow {
+  color: #f4c64e;
+}
+
+/* RESET BUTTON */
+
+.sga-reset-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 7px 11px;
+  color: rgba(255,255,255,.6);
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sga-reset-link:hover {
+  color: #ffdb80;
+}
+
+/* FOOTER CARD */
+
+.sga-sidebar-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+  padding: 12px 10px;
+  color: #fff;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 13px;
+}
+
+.sga-footer-icon {
+  display: flex;
+  flex: 0 0 29px;
+  height: 29px;
+  align-items: center;
+  justify-content: center;
+  color: #ffdf78;
+  background: #175d39;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.sga-sidebar-footer strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.sga-sidebar-footer p {
+  margin-top: 7px;
+  color: rgba(255,255,255,.57);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* DECORATIVE GOLD CABLE */
+
+.sga-cable-decoration {
+  position: absolute;
+  z-index: 1;
+  bottom: -22px;
+  left: 0;
+  width: 100%;
+  height: 115px;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(1, 20, 12, .55), transparent);
+}
+
+.sga-cable-coil {
+  position: absolute;
+  left: 30px;
+  bottom: -33px;
+  width: 155px;
+  height: 80px;
+  border: 6px double #d99b25;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  box-shadow:
+    0 -5px 0 -1px #f9d56b,
+    0 -10px 0 -3px #8c5911,
+    0 -15px 0 -5px #f0bd49,
+    0 4px 9px rgba(0,0,0,.6);
+}
+
+.sga-cable-coil::before,
+.sga-cable-coil::after {
+  content: "";
+  position: absolute;
+  inset: 9px 3px;
+  border: 3px solid #e6ad37;
+  border-radius: 50%;
+}
+
+.sga-cable-coil::after {
+  inset: 18px 8px;
+  border-color: #8f5b16;
+}
+
+.sga-cable-line {
+  position: absolute;
+  right: -40px;
+  bottom: 14px;
+  width: 170px;
+  height: 65px;
+  border-top: 1px solid rgba(232, 185, 67, .75);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+
+/* MOBILE */
+
+@media (max-width: 1023px) {
+  .sga-sidebar-design {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  .sga-mobile-close {
+    position: absolute;
+    z-index: 10;
+    top: 9px;
+    right: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    color: #fff;
+    background: rgba(0,0,0,.35);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+  }
+}
+
+@media (max-height: 760px) {
+  .sga-brand {
+    min-height: 135px;
+    padding-top: 7px;
+    padding-bottom: 10px;
+  }
+
+  .sga-elephant {
+    width: 82px;
+    height: 72px;
+  }
+
+  .sga-brand-name {
+    font-size: 23px;
+  }
+
+  .sga-flow-link {
+    min-height: 51px;
+  }
+
+  .sga-business-flow {
+    gap: 8px;
+  }
+
+  .sga-masters-heading {
+    margin-top: 17px;
+  }
+}
+/* FINAL THEME OVERRIDES */
+
+html[data-theme-mode="light"] body {
+  background: #faf8f1 !important;
+  color: #243329 !important;
+}
+
+html[data-theme-mode="light"] .sga-main-dashboard {
+  background: #faf8f1 !important;
+  color: #243329 !important;
+}
+
+html[data-theme-mode="dark"] body {
+  background: #241d0e !important;
+  color: #f7f0df !important;
+}
+
+html[data-theme-mode="dark"] .sga-main-dashboard {
+  background: #241d0e !important;
+  color: #f7f0df !important;
+}
+
+html[data-theme-mode="dark"] .sga-dashboard h2,
+html[data-theme-mode="dark"] .sga-dashboard h3 {
+  color: #fff4dc !important;
+}
+
+html[data-theme-mode="light"] .sga-dashboard h2,
+html[data-theme-mode="light"] .sga-dashboard h3 {
+  color: #173d2b !important;
+}
+
+html[data-theme-mode="dark"] .sga-panel,
+html[data-theme-mode="dark"] .sga-metric {
+  background: #38270f !important;
+  border-color: #5a4728 !important;
+  color: #f7f0df !important;
+}
+
+html[data-theme-mode="light"] .sga-panel,
+html[data-theme-mode="light"] .sga-metric {
+  background: #fffdfa !important;
+  border-color: #e8e5d9 !important;
+  color: #243329 !important;
+}
+
+/* =========================================
+   SGA GLOBAL APPEARANCE SYSTEM
+========================================= */
+
+:root {
+  color-scheme: light;
+  background: var(--app-bg, #FAF7EF);
+}
+
+/* GLOBAL BACKGROUND */
+
+html[data-theme-mode="light"],
+html[data-theme-mode="light"] body {
+  background: #FAF7EF !important;
+  color: #243329;
+}
+
+html[data-theme-mode="dark"],
+html[data-theme-mode="dark"] body {
+  background: #241D0E !important;
+  color: #FFF4DC;
+}
+
+/* MAIN APPLICATION */
+
+html[data-theme-mode="light"] #root {
+  background: #FAF7EF;
+  color: #243329;
+}
+
+html[data-theme-mode="dark"] #root {
+  background: #241D0E;
+  color: #FFF4DC;
+}
+
+/* MAIN CONTENT */
+
+html[data-theme-mode="light"] .sga-main-dashboard {
+  background: #FAF7EF !important;
+  color: #243329 !important;
+}
+
+html[data-theme-mode="dark"] .sga-main-dashboard {
+  background: #241D0E !important;
+  color: #FFF4DC !important;
+}
+
+/* PANELS AND CARDS */
+
+html[data-theme-mode="light"] .sga-panel,
+html[data-theme-mode="light"] .sga-metric {
+  background: #FFFDF7 !important;
+  border-color: #E5DECE !important;
+  color: #243329 !important;
+}
+
+html[data-theme-mode="dark"] .sga-panel,
+html[data-theme-mode="dark"] .sga-metric {
+  background: #38270F !important;
+  border-color: #5B4628 !important;
+  color: #FFF4DC !important;
+}
+
+/* TEXT */
+
+html[data-theme-mode="light"] .sga-main-dashboard h1,
+html[data-theme-mode="light"] .sga-main-dashboard h2,
+html[data-theme-mode="light"] .sga-main-dashboard h3,
+html[data-theme-mode="light"] .sga-main-dashboard strong {
+  color: #173D2B;
+}
+
+html[data-theme-mode="dark"] .sga-main-dashboard h1,
+html[data-theme-mode="dark"] .sga-main-dashboard h2,
+html[data-theme-mode="dark"] .sga-main-dashboard h3,
+html[data-theme-mode="dark"] .sga-main-dashboard strong {
+  color: #FFF4DC;
+}
+
+html[data-theme-mode="dark"] .sga-main-dashboard p,
+html[data-theme-mode="dark"] .sga-main-dashboard span {
+  color: inherit;
+}
+
+/* INPUTS */
+
+html[data-theme-mode="light"] input,
+html[data-theme-mode="light"] select,
+html[data-theme-mode="light"] textarea {
+  background: #FFFFFF;
+  color: #243329;
+  border-color: #DED8C9;
+}
+
+html[data-theme-mode="dark"] input,
+html[data-theme-mode="dark"] select,
+html[data-theme-mode="dark"] textarea {
+  background: #30220F;
+  color: #FFF4DC;
+  border-color: #695333;
+}
+
+/* TABLES */
+
+html[data-theme-mode="dark"] table {
+  color: #FFF4DC;
+}
+
+html[data-theme-mode="dark"] th {
+  background: #493519;
+  color: #F8E7C2;
+}
+
+html[data-theme-mode="dark"] td {
+  border-color: #5B4628;
+}
+
+html[data-theme-mode="dark"] tbody tr:hover {
+  background: #493519;
+}
+
+/* TOP BAR */
+
+html[data-theme-mode="light"] .sga-topbar {
+  background: rgba(250, 247, 239, .94);
+  border-color: #E5DECE;
+}
+
+html[data-theme-mode="dark"] .sga-topbar {
+  background: rgba(36, 29, 14, .96);
+  border-color: #5B4628;
+  color: #FFF4DC;
+}
+
+/* THEME BUTTON */
+
+.sga-theme-toggle {
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+html[data-theme-mode="light"] .sga-theme-toggle {
+  background: #FFFDF7;
+  color: #173D2B;
+}
+
+html[data-theme-mode="dark"] .sga-theme-toggle {
+  background: #493519;
+  color: #FFE2A0;
+  border-color: #72572D;
+}
+
+/* KEEP SIDEBAR BRANDING CONSISTENT */
+
+.sga-sidebar-design {
+  background:
+    radial-gradient(ellipse at 75% 8%, rgba(28, 91, 54, .5), transparent 35%),
+    linear-gradient(145deg, #031D13, #073522 48%, #021B11) !important;
+  color: #FFFFFF !important;
+}
+
+/* =====================================================
+   SGA — GLOBAL LIGHT / DARK MODE FIX
+   Keep this section at the VERY END of index.css
+===================================================== */
+
+/* ---------- LIGHT MODE ---------- */
+
+html[data-theme-mode="light"] {
+  color-scheme: light;
+
+  --app-bg: #FAF7EF;
+  --paper-rgb: 250 247 239;
+  --surface-rgb: 255 253 247;
+  --surface-muted-rgb: 246 241 229;
+  --line-rgb: 225 218 201;
+
+  --text-primary: #173D2B;
+  --text-secondary: #647568;
+  --text-muted: #8B968C;
+
+  --card-bg: #FFFDF7;
+  --input-bg: #FFFFFF;
+  --hover-bg: #F1EDE2;
+}
+
+html[data-theme-mode="light"],
+html[data-theme-mode="light"] body,
+html[data-theme-mode="light"] #root {
+  background: #FAF7EF !important;
+  color: #243329 !important;
+}
+
+html[data-theme-mode="light"] .sga-main-dashboard {
+  background: #FAF7EF !important;
+  color: #243329 !important;
+}
+
+html[data-theme-mode="light"] .sga-dashboard {
+  color: #243329 !important;
+}
+
+html[data-theme-mode="light"] .card,
+html[data-theme-mode="light"] .sga-panel,
+html[data-theme-mode="light"] .sga-metric {
+  background: #FFFDF7 !important;
+  color: #243329 !important;
+  border-color: #E5DECE !important;
+  box-shadow: 0 3px 12px rgba(67, 49, 20, .09);
+}
+
+html[data-theme-mode="light"] .sga-top-pill {
+  background: #FFFDF7 !important;
+  color: #29382E !important;
+  border-color: #E7DFD3 !important;
+}
+
+html[data-theme-mode="light"] .sga-theme-toggle {
+  background: #FFFDF7 !important;
+  color: #173D2B !important;
+}
+
+html[data-theme-mode="light"] .sga-dashboard h1,
+html[data-theme-mode="light"] .sga-dashboard h2,
+html[data-theme-mode="light"] .sga-dashboard h3 {
+  color: #173D2B !important;
+}
+
+html[data-theme-mode="light"] .sga-flow-step b {
+  color: #17251D !important;
+}
+
+html[data-theme-mode="light"] .sga-table th {
+  background: #F0EDE7 !important;
+  color: #48534C !important;
+}
+
+html[data-theme-mode="light"] .sga-table td {
+  color: #29342D !important;
+  border-color: #F0ECE5 !important;
+}
+
+html[data-theme-mode="light"] .sga-alert.red {
+  background: #FFF0ED !important;
+  color: #D52B22 !important;
+}
+
+html[data-theme-mode="light"] .sga-alert.amber {
+  background: #FFF7E8 !important;
+  color: #B77910 !important;
+}
+
+/* ---------- DARK MODE ---------- */
+
+html[data-theme-mode="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #241D0E;
+  --paper-rgb: 36 29 14;
+  --surface-rgb: 56 39 15;
+  --surface-muted-rgb: 68 49 22;
+  --line-rgb: 91 70 39;
+
+  --text-primary: #FFF4DC;
+  --text-secondary: #D6C7A8;
+  --text-muted: #B1A184;
+
+  --card-bg: #38270F;
+  --input-bg: #30220F;
+  --hover-bg: #493519;
+}
+
+html[data-theme-mode="dark"],
+html[data-theme-mode="dark"] body,
+html[data-theme-mode="dark"] #root {
+  background: #241D0E !important;
+  color: #FFF4DC !important;
+}
+
+html[data-theme-mode="dark"] .sga-main-dashboard {
+  background: #241D0E !important;
+  color: #FFF4DC !important;
+}
+
+html[data-theme-mode="dark"] .sga-dashboard {
+  color: #FFF4DC !important;
+}
+
+/* Cards and panels */
+
+html[data-theme-mode="dark"] .card,
+html[data-theme-mode="dark"] .sga-panel,
+html[data-theme-mode="dark"] .sga-metric {
+  background: #38270F !important;
+  color: #FFF4DC !important;
+  border-color: #5B4628 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+}
+
+/* Top controls */
+
+html[data-theme-mode="dark"] .sga-top-pill {
+  background: #38270F !important;
+  color: #FFF4DC !important;
+  border-color: #5B4628 !important;
+}
+
+html[data-theme-mode="dark"] .sga-theme-toggle {
+  background: #493519 !important;
+  color: #FFE2A0 !important;
+  border-color: #80632E !important;
+}
+
+/* Headings */
+
+html[data-theme-mode="dark"] .sga-dashboard h1,
+html[data-theme-mode="dark"] .sga-dashboard h2,
+html[data-theme-mode="dark"] .sga-dashboard h3,
+html[data-theme-mode="dark"] .sga-panel-head h3 {
+  color: #FFF4DC !important;
+}
+
+/* Tailwind text utility overrides */
+
+html[data-theme-mode="dark"] .sga-dashboard [class*="text-slate-"],
+html[data-theme-mode="dark"] .sga-dashboard [class*="text-gray-"] {
+  color: #D6C7A8 !important;
+}
+
+html[data-theme-mode="dark"] .sga-dashboard [class*="text-emerald-"] {
+  color: #C5E6C5 !important;
+}
+
+html[data-theme-mode="dark"] .sga-dashboard [class*="text-ink-"] {
+  color: #E9DCC0 !important;
+}
+
+html[data-theme-mode="dark"] .sga-flow-step b {
+  color: #FFF4DC !important;
+}
+
+/* Tables */
+
+html[data-theme-mode="dark"] .sga-table th {
+  background: #493519 !important;
+  color: #F8E7C2 !important;
+}
+
+html[data-theme-mode="dark"] .sga-table td {
+  background: transparent !important;
+  color: #E8DCC3 !important;
+  border-color: #5B4628 !important;
+}
+
+html[data-theme-mode="dark"] .sga-table tr:hover td {
+  background: #493519 !important;
+}
+
+/* Alerts */
+
+html[data-theme-mode="dark"] .sga-alert.red {
+  background: #42180F !important;
+  color: #FFB4A8 !important;
+}
+
+html[data-theme-mode="dark"] .sga-alert.red b {
+  color: #FFE1D9 !important;
+}
+
+html[data-theme-mode="dark"] .sga-alert.amber {
+  background: #49320E !important;
+  color: #FFD98B !important;
+}
+
+html[data-theme-mode="dark"] .sga-alert.amber b {
+  color: #FFE8B8 !important;
+}
+
+/* Inputs */
+
+html[data-theme-mode="dark"] input,
+html[data-theme-mode="dark"] select,
+html[data-theme-mode="dark"] textarea,
+html[data-theme-mode="dark"] .input {
+  background: #30220F !important;
+  color: #FFF4DC !important;
+  border-color: #695333 !important;
+}
+
+html[data-theme-mode="dark"] input::placeholder,
+html[data-theme-mode="dark"] textarea::placeholder {
+  color: #B1A184 !important;
+}
+
+/* Soft surfaces */
+
+html[data-theme-mode="dark"] .sga-soft-surface {
+  background: #493519 !important;
+  color: #FFF4DC !important;
+}
+
+/* Keep brand sidebar green in both modes */
+
+html[data-theme-mode="light"] .sga-sidebar,
+html[data-theme-mode="dark"] .sga-sidebar {
+  background: linear-gradient(
+    160deg,
+    var(--sidebar-start),
+    var(--sidebar-end) 52%,
+    var(--sidebar-start)
+  ) !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme-mode="light"] .sga-nav-link,
+html[data-theme-mode="dark"] .sga-nav-link {
+  color: rgba(255,255,255,.9) !important;
+}
+
+/* Smooth transitions */
+
+body,
+.sga-main-dashboard,
+.sga-panel,
+.sga-metric,
+.sga-top-pill,
+.card {
+  transition:
+    background-color .2s ease,
+    color .2s ease,
+    border-color .2s ease;
+}
+
+/* =========================================
+   SGA FINAL THEME FIX
+   Keep this at the VERY END of index.css
+========================================= */
+
+/* LIGHT MODE — WHITE CREAM */
+
+html[data-theme-mode="light"] {
+  color-scheme: light;
+  --app-bg: #FFFDF8;
+  --paper-rgb: 255 253 248;
+  --surface-rgb: 255 255 255;
+  --surface-muted-rgb: 250 248 241;
+  --line-rgb: 232 229 220;
+
+  --text-primary: #26382C;
+  --text-secondary: #53675A;
+  --text-muted: #78867C;
+
+  --card-bg: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --hover-bg: #F3F1E9;
+}
+
+html[data-theme-mode="light"] body,
+html[data-theme-mode="light"] #root,
+html[data-theme-mode="light"] .sga-main-dashboard {
+  background: #FFFDF8 !important;
+  color: #26382C !important;
+}
+
+html[data-theme-mode="light"] .card,
+html[data-theme-mode="light"] .sga-panel,
+html[data-theme-mode="light"] .sga-metric {
+  background: #FFFFFF !important;
+  color: #26382C !important;
+  border-color: #E8E5DC !important;
+}
+
+html[data-theme-mode="light"] .sga-topbar {
+  background: #FFFDF8 !important;
+  color: #26382C !important;
+  border-color: #E8E5DC !important;
+}
+
+html[data-theme-mode="light"] .sga-dashboard h1,
+html[data-theme-mode="light"] .sga-dashboard h2,
+html[data-theme-mode="light"] .sga-dashboard h3 {
+  color: #17452E !important;
+}
+
+html[data-theme-mode="light"] input,
+html[data-theme-mode="light"] select,
+html[data-theme-mode="light"] textarea,
+html[data-theme-mode="light"] .input {
+  background: #FFFFFF !important;
+  color: #26382C !important;
+  border-color: #DEDCD3 !important;
+}
+
+html[data-theme-mode="light"] .sga-soft-surface {
+  background: #F3F1E9 !important;
+  color: #26382C !important;
+}
+
+/* DARK MODE — READABLE TEXT */
+
+html[data-theme-mode="dark"] {
+  color-scheme: dark;
+  --app-bg: #241D0E;
+  --paper-rgb: 36 29 14;
+  --surface-rgb: 56 43 25;
+  --surface-muted-rgb: 69 54 32;
+  --line-rgb: 105 86 58;
+
+  --text-primary: #FFF8E9;
+  --text-secondary: #E8DEC9;
+  --text-muted: #C5B99F;
+
+  --card-bg: #382B19;
+  --input-bg: #302414;
+  --hover-bg: #493820;
+}
+
+html[data-theme-mode="dark"] body,
+html[data-theme-mode="dark"] #root,
+html[data-theme-mode="dark"] .sga-main-dashboard {
+  background: #241D0E !important;
+  color: #FFF8E9 !important;
+}
+
+/* Cards */
+
+html[data-theme-mode="dark"] .card,
+html[data-theme-mode="dark"] .sga-panel,
+html[data-theme-mode="dark"] .sga-metric {
+  background: #382B19 !important;
+  color: #FFF8E9 !important;
+  border-color: #69563A !important;
+}
+
+/* Headings */
+
+html[data-theme-mode="dark"] .sga-main-dashboard h1,
+html[data-theme-mode="dark"] .sga-main-dashboard h2,
+html[data-theme-mode="dark"] .sga-main-dashboard h3,
+html[data-theme-mode="dark"] .sga-main-dashboard h4,
+html[data-theme-mode="dark"] .sga-panel-head h3 {
+  color: #FFF8E9 !important;
+}
+
+/* Common Tailwind text classes */
+
+html[data-theme-mode="dark"] .sga-main-dashboard [class*="text-gray-"],
+html[data-theme-mode="dark"] .sga-main-dashboard [class*="text-slate-"],
+html[data-theme-mode="dark"] .sga-main-dashboard [class*="text-ink-"] {
+  color: #E8DEC9 !important;
+}
+
+/* Labels and secondary information */
+
+html[data-theme-mode="dark"] .sga-main-dashboard label,
+html[data-theme-mode="dark"] .sga-main-dashboard p,
+html[data-theme-mode="dark"] .sga-main-dashboard small {
+  color: #D8CDB8;
+}
+
+/* Inputs */
+
+html[data-theme-mode="dark"] input,
+html[data-theme-mode="dark"] select,
+html[data-theme-mode="dark"] textarea,
+html[data-theme-mode="dark"] .input {
+  background: #302414 !important;
+  color: #FFF8E9 !important;
+  border-color: #69563A !important;
+}
+
+html[data-theme-mode="dark"] input::placeholder,
+html[data-theme-mode="dark"] textarea::placeholder {
+  color: #C5B99F !important;
+}
+
+/* Tables */
+
+html[data-theme-mode="dark"] table th,
+html[data-theme-mode="dark"] .sga-table th {
+  background: #493820 !important;
+  color: #FFF0CC !important;
+}
+
+html[data-theme-mode="dark"] table td,
+html[data-theme-mode="dark"] .sga-table td {
+  color: #F0E6D3 !important;
+  border-color: #69563A !important;
+}
+
+html[data-theme-mode="dark"] tbody tr:hover td {
+  background: #493820 !important;
+}
+
+/* Top bar */
+
+html[data-theme-mode="dark"] .sga-topbar {
+  background: #302414 !important;
+  color: #FFF8E9 !important;
+  border-color: #69563A !important;
+}
+
+/* Soft surfaces */
+
+html[data-theme-mode="dark"] .sga-soft-surface {
+  background: #493820 !important;
+  color: #FFF8E9 !important;
+}
+
+/* Sidebar stays forest green in both modes */
+
+html[data-theme-mode="light"] .sga-sidebar,
+html[data-theme-mode="dark"] .sga-sidebar,
+html[data-theme-mode="light"] .sga-sidebar-design,
+html[data-theme-mode="dark"] .sga-sidebar-design {
+  color: #FFFFFF !important;
+}
+
+/* Theme transition */
+
+body,
+.card,
+.sga-panel,
+.sga-metric,
+.sga-topbar,
+.sga-main-dashboard {
+  transition:
+    background-color .2s ease,
+    color .2s ease,
+    border-color .2s ease;
+}
+html[data-theme-mode="dark"] .sga-main-dashboard h1,
+html[data-theme-mode="dark"] .sga-main-dashboard h2,
+html[data-theme-mode="dark"] .sga-main-dashboard h3,
+html[data-theme-mode="dark"] .page-title,
+html[data-theme-mode="dark"] .page-heading {
+  color: #FFF8E9 !important;
+}
+
+/* =====================================================
+   SGA FINAL CSS UPDATE
+   Compact Sidebar + Light/Dark Mode Readability
+   Add this section at the END of index.css
+===================================================== */
+
+
+/* =========================================
+   1. COMPACT SIDEBAR
+========================================= */
+
+.sga-sidebar-design {
+  padding: 10px 12px 10px;
+  min-height: 100vh;
+}
+
+/* Brand / Logo */
+
+.sga-brand {
+  grid-template-columns: 76px 1fr;
+  column-gap: 7px;
+  min-height: 125px;
+  padding: 8px 5px 10px;
+}
+
+.sga-elephant {
+  width: 76px;
+  height: 70px;
+}
+
+.sga-brand-name {
+  font-size: 22px;
+}
+
+.sga-brand-name i {
+  height: 3px;
+  margin-top: 6px;
+}
+
+.sga-brand-tagline {
+  gap: 9px;
+  padding-top: 8px;
+  font-size: 10px;
+}
+
+/* Dashboard button */
+
+.sga-dashboard-link {
+  min-height: 42px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* Sidebar scrolling area */
+
+.sga-sidebar-scroll {
+  padding: 0 1px 75px;
+}
+
+/* Section headings */
+
+.sga-section-heading {
+  gap: 8px;
+  margin: 1px 7px 8px;
+  font-size: 10px;
+}
+
+.sga-masters-heading {
+  margin-top: 16px;
+  margin-bottom: 7px;
+}
+
+/* Business flow cards */
+
+.sga-business-flow {
+  gap: 7px;
+  padding-left: 14px;
+}
+
+.sga-business-flow::before {
+  left: 7px;
+}
+
+.sga-flow-link {
+  min-height: 48px;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 11px;
+}
+
+.sga-flow-link::before {
+  left: -21px;
+  width: 10px;
+  height: 10px;
+}
+
+.sga-flow-icon {
+  flex-basis: 27px;
+}
+
+.sga-flow-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sga-flow-copy {
+  gap: 2px;
+}
+
+.sga-flow-copy strong {
+  font-size: 12px;
+}
+
+.sga-flow-copy small {
+  font-size: 9px;
+}
+
+.sga-count {
+  min-width: 16px;
+  padding: 1px 4px;
+  font-size: 9px;
+}
+
+.sga-flow-arrow {
+  width: 14px;
+  height: 14px;
+}
+
+/* Master navigation links */
+
+.sga-master-links {
+  gap: 1px;
+}
+
+.sga-master-link {
+  min-height: 34px;
+  gap: 11px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.sga-master-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sga-master-link:nth-child(3) {
+  margin-top: 5px;
+  padding-top: 9px;
+}
+
+/* Admin login */
+
+.sga-admin-link {
+  min-height: 49px;
+  margin-top: 9px;
+  gap: 9px;
+  padding: 6px 9px;
+  border-radius: 10px;
+}
+
+.sga-admin-link strong {
+  font-size: 11px;
+}
+
+.sga-admin-link small {
+  font-size: 9px;
+}
+
+/* Reset button */
+
+.sga-reset-link {
+  min-height: 34px;
+  margin-top: 4px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+/* Footer */
+
+.sga-sidebar-footer {
+  gap: 7px;
+  margin-top: 3px;
+  padding: 8px;
+}
+
+.sga-footer-icon {
+  flex-basis: 25px;
+  height: 25px;
+  font-size: 15px;
+}
+
+.sga-sidebar-footer strong {
+  font-size: 10px;
+}
+
+.sga-sidebar-footer p {
+  margin-top: 4px;
+  font-size: 9px;
+}
+
+
+/* =========================================
+   2. LIGHT MODE — WHITE CREAM
+========================================= */
+
+html[data-theme-mode="light"] {
+  color-scheme: light;
+
+  --app-bg: #FFFDF8;
+  --paper-rgb: 255 253 248;
+  --surface-rgb: 255 255 255;
+  --surface-muted-rgb: 250 248 241;
+  --line-rgb: 232 229 220;
+
+  --text-primary: #26382C;
+  --text-secondary: #53675A;
+  --text-muted: #78867C;
+
+  --card-bg: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --hover-bg: #F3F1E9;
+}
+
+html[data-theme-mode="light"],
+html[data-theme-mode="light"] body,
+html[data-theme-mode="light"] #root,
+html[data-theme-mode="light"] .sga-main-dashboard {
+  background: #FFFDF8 !important;
+  color: #26382C !important;
+}
+
+/* Cards */
+
+html[data-theme-mode="light"] .card,
+html[data-theme-mode="light"] .sga-panel,
+html[data-theme-mode="light"] .sga-metric {
+  background: #FFFFFF !important;
+  color: #26382C !important;
+  border-color: #E8E5DC !important;
+}
+
+/* Headings */
+
+html[data-theme-mode="light"] .sga-main-dashboard h1,
+html[data-theme-mode="light"] .sga-main-dashboard h2,
+html[data-theme-mode="light"] .sga-main-dashboard h3,
+html[data-theme-mode="light"] .sga-dashboard h1,
+html[data-theme-mode="light"] .sga-dashboard h2,
+html[data-theme-mode="light"] .sga-dashboard h3 {
+  color: #17452E !important;
+}
+
+/* Body text */
+
+html[data-theme-mode="light"] .sga-main-dashboard p,
+html[data-theme-mode="light"] .sga-main-dashboard label {
+  color: #53675A;
+}
+
+/* Topbar */
+
+html[data-theme-mode="light"] .sga-topbar {
+  background: #FFFDF8 !important;
+  color: #26382C !important;
+  border-color: #E8E5DC !important;
+}
+
+/* Inputs */
+
+html[data-theme-mode="light"] input,
+html[data-theme-mode="light"] select,
+html[data-theme-mode="light"] textarea,
+html[data-theme-mode="light"] .input {
+  background: #FFFFFF !important;
+  color: #26382C !important;
+  border-color: #DEDCD3 !important;
+}
+
+/* Soft surfaces */
+
+html[data-theme-mode="light"] .sga-soft-surface {
+  background: #F3F1E9 !important;
+  color: #26382C !important;
+}
+
+
+/* =========================================
+   3. DARK MODE — READABLE TEXT
+========================================= */
+
+html[data-theme-mode="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #241D0E;
+  --paper-rgb: 36 29 14;
+  --surface-rgb: 56 39 15;
+  --surface-muted-rgb: 68 49 22;
+  --line-rgb: 91 70 39;
+
+  --text-primary: #FFF4DC;
+  --text-secondary: #D6C7A8;
+  --text-muted: #B1A184;
+
+  --card-bg: #38270F;
+  --input-bg: #30220F;
+  --hover-bg: #493519;
+}
+
+html[data-theme-mode="dark"],
+html[data-theme-mode="dark"] body,
+html[data-theme-mode="dark"] #root,
+html[data-theme-mode="dark"] .sga-main-dashboard {
+  background: #241D0E !important;
+  color: #F7F0DF !important;
+}
+
+/* Cards */
+
+html[data-theme-mode="dark"] .card,
+html[data-theme-mode="dark"] .sga-panel,
+html[data-theme-mode="dark"] .sga-metric {
+  background: #38270F !important;
+  color: #FFF4DC !important;
+  border-color: #5B4628 !important;
+}
+
+/* IMPORTANT: Dashboard headings */
+
+html[data-theme-mode="dark"] .sga-main-dashboard h1,
+html[data-theme-mode="dark"] .sga-main-dashboard h2,
+html[data-theme-mode="dark"] .sga-main-dashboard h3,
+html[data-theme-mode="dark"] .sga-dashboard h1,
+html[data-theme-mode="dark"] .sga-dashboard h2,
+html[data-theme-mode="dark"] .sga-dashboard h3 {
+  color: #FFF8E9 !important;
+}
+
+/* Dashboard text */
+
+html[data-theme-mode="dark"] .sga-main-dashboard p,
+html[data-theme-mode="dark"] .sga-main-dashboard label,
+html[data-theme-mode="dark"] .sga-main-dashboard span {
+  color: inherit;
+}
+
+html[data-theme-mode="dark"] .sga-main-dashboard strong {
+  color: #FFF4DC !important;
+}
+
+/* Topbar */
+
+html[data-theme-mode="dark"] .sga-topbar {
+  background: #241D0E !important;
+  color: #FFF4DC !important;
+  border-color: #5B4628 !important;
+}
+
+/* Inputs */
+
+html[data-theme-mode="dark"] input,
+html[data-theme-mode="dark"] select,
+html[data-theme-mode="dark"] textarea,
+html[data-theme-mode="dark"] .input {
+  background: #30220F !important;
+  color: #FFF4DC !important;
+  border-color: #695333 !important;
+}
+
+/* Tables */
+
+html[data-theme-mode="dark"] table {
+  color: #FFF4DC;
+}
+
+html[data-theme-mode="dark"] th {
+  background: #493519 !important;
+  color: #F8E7C2 !important;
+}
+
+html[data-theme-mode="dark"] td {
+  color: #E8DEC9;
+  border-color: #5B4628 !important;
+}
+
+html[data-theme-mode="dark"] tbody tr:hover {
+  background: #493519 !important;
+}
+
+/* Soft surfaces */
+
+html[data-theme-mode="dark"] .sga-soft-surface {
+  background: #493519 !important;
+  color: #FFF4DC !important;
+}
+
+
+/* =========================================
+   4. KEEP SIDEBAR BRANDING GREEN IN BOTH MODES
+========================================= */
+
+html[data-theme-mode="light"] .sga-sidebar-design,
+html[data-theme-mode="dark"] .sga-sidebar-design {
+  background:
+    radial-gradient(
+      ellipse at 75% 8%,
+      rgba(28, 91, 54, .5),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #031D13,
+      #073522 48%,
+      #021B11
+    ) !important;
+
+  color: #FFFFFF !important;
+}
+
+html[data-theme-mode="light"] .sga-sidebar-design *,
+html[data-theme-mode="dark"] .sga-sidebar-design * {
+  color: inherit;
+}
+
+
+/* =========================================
+   5. RESPONSIVE SIDEBAR
+========================================= */
+
+@media (max-width: 1023px) {
+  .sga-sidebar-design {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  .sga-brand {
+    min-height: 115px;
+  }
+}
+
+@media (max-height: 760px) {
+  .sga-brand {
+    min-height: 105px;
+    padding-top: 5px;
+    padding-bottom: 6px;
+  }
+
+  .sga-elephant {
+    width: 65px;
+    height: 60px;
+  }
+
+  .sga-brand-name {
+    font-size: 20px;
+  }
+
+  .sga-flow-link {
+    min-height: 43px;
+  }
+
+  .sga-business-flow {
+    gap: 5px;
+  }
+
+  .sga-masters-heading {
+    margin-top: 12px;
+  }
+}
+
+/* =====================================================
+   SGA FINAL CSS UPDATE
+   Compact Sidebar + Light/Dark Mode Readability
+   Add this section at the END of index.css
+===================================================== */
+
+
+/* =========================================
+   1. COMPACT SIDEBAR
+========================================= */
+
+.sga-sidebar-design {
+  padding: 10px 12px 10px;
+  min-height: 100vh;
+}
+
+/* Brand / Logo */
+
+.sga-brand {
+  grid-template-columns: 76px 1fr;
+  column-gap: 7px;
+  min-height: 125px;
+  padding: 8px 5px 10px;
+}
+
+.sga-elephant {
+  width: 76px;
+  height: 70px;
+}
+
+.sga-brand-name {
+  font-size: 22px;
+}
+
+.sga-brand-name i {
+  height: 3px;
+  margin-top: 6px;
+}
+
+.sga-brand-tagline {
+  gap: 9px;
+  padding-top: 8px;
+  font-size: 10px;
+}
+
+/* Dashboard button */
+
+.sga-dashboard-link {
+  min-height: 42px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* Sidebar scrolling area */
+
+.sga-sidebar-scroll {
+  padding: 0 1px 75px;
+}
+
+/* Section headings */
+
+.sga-section-heading {
+  gap: 8px;
+  margin: 1px 7px 8px;
+  font-size: 10px;
+}
+
+.sga-masters-heading {
+  margin-top: 16px;
+  margin-bottom: 7px;
+}
+
+/* Business flow cards */
+
+.sga-business-flow {
+  gap: 7px;
+  padding-left: 14px;
+}
+
+.sga-business-flow::before {
+  left: 7px;
+}
+
+.sga-flow-link {
+  min-height: 48px;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 11px;
+}
+
+.sga-flow-link::before {
+  left: -21px;
+  width: 10px;
+  height: 10px;
+}
+
+.sga-flow-icon {
+  flex-basis: 27px;
+}
+
+.sga-flow-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sga-flow-copy {
+  gap: 2px;
+}
+
+.sga-flow-copy strong {
+  font-size: 12px;
+}
+
+.sga-flow-copy small {
+  font-size: 9px;
+}
+
+.sga-count {
+  min-width: 16px;
+  padding: 1px 4px;
+  font-size: 9px;
+}
+
+.sga-flow-arrow {
+  width: 14px;
+  height: 14px;
+}
+
+/* Master navigation links */
+
+.sga-master-links {
+  gap: 1px;
+}
+
+.sga-master-link {
+  min-height: 34px;
+  gap: 11px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.sga-master-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sga-master-link:nth-child(3) {
+  margin-top: 5px;
+  padding-top: 9px;
+}
+
+/* Admin login */
+
+.sga-admin-link {
+  min-height: 49px;
+  margin-top: 9px;
+  gap: 9px;
+  padding: 6px 9px;
+  border-radius: 10px;
+}
+
+.sga-admin-link strong {
+  font-size: 11px;
+}
+
+.sga-admin-link small {
+  font-size: 9px;
+}
+
+/* Reset button */
+
+.sga-reset-link {
+  min-height: 34px;
+  margin-top: 4px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+/* Footer */
+
+.sga-sidebar-footer {
+  gap: 7px;
+  margin-top: 3px;
+  padding: 8px;
+}
+
+.sga-footer-icon {
+  flex-basis: 25px;
+  height: 25px;
+  font-size: 15px;
+}
+
+.sga-sidebar-footer strong {
+  font-size: 10px;
+}
+
+.sga-sidebar-footer p {
+  margin-top: 4px;
+  font-size: 9px;
+}
+
+
+/* =========================================
+   2. LIGHT MODE — WHITE CREAM
+========================================= */
+
+html[data-theme-mode="light"] {
+  color-scheme: light;
+
+  --app-bg: #FFFDF8;
+  --paper-rgb: 255 253 248;
+  --surface-rgb: 255 255 255;
+  --surface-muted-rgb: 250 248 241;
+  --line-rgb: 232 229 220;
+
+  --text-primary: #26382C;
+  --text-secondary: #53675A;
+  --text-muted: #78867C;
+
+  --card-bg: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --hover-bg: #F3F1E9;
+}
+
+html[data-theme-mode="light"],
+html[data-theme-mode="light"] body,
+html[data-theme-mode="light"] #root,
+html[data-theme-mode="light"] .sga-main-dashboard {
+  background: #FFFDF8 !important;
+  color: #26382C !important;
+}
+
+/* Cards */
+
+html[data-theme-mode="light"] .card,
+html[data-theme-mode="light"] .sga-panel,
+html[data-theme-mode="light"] .sga-metric {
+  background: #FFFFFF !important;
+  color: #26382C !important;
+  border-color: #E8E5DC !important;
+}
+
+/* Headings */
+
+html[data-theme-mode="light"] .sga-main-dashboard h1,
+html[data-theme-mode="light"] .sga-main-dashboard h2,
+html[data-theme-mode="light"] .sga-main-dashboard h3,
+html[data-theme-mode="light"] .sga-dashboard h1,
+html[data-theme-mode="light"] .sga-dashboard h2,
+html[data-theme-mode="light"] .sga-dashboard h3 {
+  color: #17452E !important;
+}
+
+/* Body text */
+
+html[data-theme-mode="light"] .sga-main-dashboard p,
+html[data-theme-mode="light"] .sga-main-dashboard label {
+  color: #53675A;
+}
+
+/* Topbar */
+
+html[data-theme-mode="light"] .sga-topbar {
+  background: #FFFDF8 !important;
+  color: #26382C !important;
+  border-color: #E8E5DC !important;
+}
+
+/* Inputs */
+
+html[data-theme-mode="light"] input,
+html[data-theme-mode="light"] select,
+html[data-theme-mode="light"] textarea,
+html[data-theme-mode="light"] .input {
+  background: #FFFFFF !important;
+  color: #26382C !important;
+  border-color: #DEDCD3 !important;
+}
+
+/* Soft surfaces */
+
+html[data-theme-mode="light"] .sga-soft-surface {
+  background: #F3F1E9 !important;
+  color: #26382C !important;
+}
+
+
+/* =========================================
+   3. DARK MODE — READABLE TEXT
+========================================= */
+
+html[data-theme-mode="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #241D0E;
+  --paper-rgb: 36 29 14;
+  --surface-rgb: 56 39 15;
+  --surface-muted-rgb: 68 49 22;
+  --line-rgb: 91 70 39;
+
+  --text-primary: #FFF4DC;
+  --text-secondary: #D6C7A8;
+  --text-muted: #B1A184;
+
+  --card-bg: #38270F;
+  --input-bg: #30220F;
+  --hover-bg: #493519;
+}
+
+html[data-theme-mode="dark"],
+html[data-theme-mode="dark"] body,
+html[data-theme-mode="dark"] #root,
+html[data-theme-mode="dark"] .sga-main-dashboard {
+  background: #241D0E !important;
+  color: #F7F0DF !important;
+}
+
+/* Cards */
+
+html[data-theme-mode="dark"] .card,
+html[data-theme-mode="dark"] .sga-panel,
+html[data-theme-mode="dark"] .sga-metric {
+  background: #38270F !important;
+  color: #FFF4DC !important;
+  border-color: #5B4628 !important;
+}
+
+/* IMPORTANT: Dashboard headings */
+
+html[data-theme-mode="dark"] .sga-main-dashboard h1,
+html[data-theme-mode="dark"] .sga-main-dashboard h2,
+html[data-theme-mode="dark"] .sga-main-dashboard h3,
+html[data-theme-mode="dark"] .sga-dashboard h1,
+html[data-theme-mode="dark"] .sga-dashboard h2,
+html[data-theme-mode="dark"] .sga-dashboard h3 {
+  color: #FFF8E9 !important;
+}
+
+/* Dashboard text */
+
+html[data-theme-mode="dark"] .sga-main-dashboard p,
+html[data-theme-mode="dark"] .sga-main-dashboard label,
+html[data-theme-mode="dark"] .sga-main-dashboard span {
+  color: inherit;
+}
+
+html[data-theme-mode="dark"] .sga-main-dashboard strong {
+  color: #FFF4DC !important;
+}
+
+/* Topbar */
+
+html[data-theme-mode="dark"] .sga-topbar {
+  background: #241D0E !important;
+  color: #FFF4DC !important;
+  border-color: #5B4628 !important;
+}
+
+/* Inputs */
+
+html[data-theme-mode="dark"] input,
+html[data-theme-mode="dark"] select,
+html[data-theme-mode="dark"] textarea,
+html[data-theme-mode="dark"] .input {
+  background: #30220F !important;
+  color: #FFF4DC !important;
+  border-color: #695333 !important;
+}
+
+/* Tables */
+
+html[data-theme-mode="dark"] table {
+  color: #FFF4DC;
+}
+
+html[data-theme-mode="dark"] th {
+  background: #493519 !important;
+  color: #F8E7C2 !important;
+}
+
+html[data-theme-mode="dark"] td {
+  color: #E8DEC9;
+  border-color: #5B4628 !important;
+}
+
+html[data-theme-mode="dark"] tbody tr:hover {
+  background: #493519 !important;
+}
+
+/* Soft surfaces */
+
+html[data-theme-mode="dark"] .sga-soft-surface {
+  background: #493519 !important;
+  color: #FFF4DC !important;
+}
+
+
+/* =========================================
+   4. KEEP SIDEBAR BRANDING GREEN IN BOTH MODES
+========================================= */
+
+html[data-theme-mode="light"] .sga-sidebar-design,
+html[data-theme-mode="dark"] .sga-sidebar-design {
+  background:
+    radial-gradient(
+      ellipse at 75% 8%,
+      rgba(28, 91, 54, .5),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #031D13,
+      #073522 48%,
+      #021B11
+    ) !important;
+
+  color: #FFFFFF !important;
+}
+
+html[data-theme-mode="light"] .sga-sidebar-design *,
+html[data-theme-mode="dark"] .sga-sidebar-design * {
+  color: inherit;
+}
+
+
+/* =========================================
+   5. RESPONSIVE SIDEBAR
+========================================= */
+
+@media (max-width: 1023px) {
+  .sga-sidebar-design {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  .sga-brand {
+    min-height: 115px;
+  }
+}
+
+@media (max-height: 760px) {
+  .sga-brand {
+    min-height: 105px;
+    padding-top: 5px;
+    padding-bottom: 6px;
+  }
+
+  .sga-elephant {
+    width: 65px;
+    height: 60px;
+  }
+
+  .sga-brand-name {
+    font-size: 20px;
+  }
+
+  .sga-flow-link {
+    min-height: 43px;
+  }
+
+  .sga-business-flow {
+    gap: 5px;
+  }
+
+  .sga-masters-heading {
+    margin-top: 12px;
+  }
+}
